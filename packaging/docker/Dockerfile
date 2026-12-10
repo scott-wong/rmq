@@ -57,9 +57,12 @@ FROM ${OPENEULER_BASE} AS rabbitmq-builder
 # RPM versions are resolved from the signed openEuler SP4 repositories. The
 # resulting image is immutable by digest; exact RPM versions are recorded by the
 # SBOM rather than forty individual Dockerfile pins.
+COPY scripts/configure-openeuler-repo.sh /opt/rmq/scripts/
 # hadolint ignore=DL3041
-RUN dnf install -y --setopt=install_weak_deps=False tar xz \
-    && dnf clean all
+RUN bash /opt/rmq/scripts/configure-openeuler-repo.sh \
+    && dnf install -y --setopt=install_weak_deps=False tar xz \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
 
 WORKDIR /opt/rmq
 COPY scripts/baseline.env scripts/lib.sh scripts/extract-rabbitmq.sh /opt/rmq/scripts/
