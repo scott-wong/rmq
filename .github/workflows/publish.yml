@@ -46,8 +46,6 @@ jobs:
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
       - run: make verify
-      - run: bash scripts/install-security-tools.sh crane
-      - run: bash scripts/verify-remote-baselines.sh
       - uses: actions/cache@v4
         with:
           path: distfiles

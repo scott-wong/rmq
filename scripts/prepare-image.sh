@@ -156,7 +156,7 @@ cat > /usr/local/share/rmq/build-info.json <<EOF
   },
   "managementUi": ${management_ui_json},
   "base": {
-    "image": "quay.io/openeuler/openeuler:${OPENEULER_RELEASE}",
+    "image": "openeuler/openeuler:${OPENEULER_RELEASE}",
     "digest": "${OPENEULER_BASE_DIGEST}"
   },
   "securityDefaults": {

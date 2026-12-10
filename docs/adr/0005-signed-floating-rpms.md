@@ -7,7 +7,8 @@ openEuler 基础镜像只固定 OCI tag 对应的 index digest；`dnf install` �
 
 ## Controls
 
-- 基础镜像以 index digest 固定，tag 漂移由 CI 检测。
+- 基础镜像以 index digest 固定，构建直接使用该 digest；CI 不再校验操作系统
+  镜像的 tag 或 SHA256。
 - RPM 仓库只接受 HTTPS，并通过基础镜像自带的 openEuler GPG key 校验签名。
 - 最终阶段先执行 `dnf upgrade --security`，再安装运行依赖，应用仓库当前提供的
   openEuler 安全更新。

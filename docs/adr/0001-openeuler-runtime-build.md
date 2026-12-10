@@ -1,7 +1,7 @@
 # 从 openEuler 构建完整 RabbitMQ 运行时
 
 RMQ 不从 `rabbitmq:4.4` 或 Ubuntu 镜像派生。最终镜像使用固定 digest 的
-`quay.io/openeuler/openeuler:24.03-lts-sp4`，并在同发行版 builder 中编译
+`openeuler/openeuler:24.03-lts-sp4`，并在同发行版 builder 中编译
 Tongsuo（默认；历史标准变体为 OpenSSL）与 Erlang/OTP，再安装校验过的
 RabbitMQ generic Unix 包。
 

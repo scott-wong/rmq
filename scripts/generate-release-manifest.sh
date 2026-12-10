@@ -49,7 +49,7 @@ jq -n \
     --arg sourceCommit "$SOURCE_COMMIT" \
     --arg workflowRun "$WORKFLOW_RUN" \
     --arg publishedAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-    --arg baseImage "quay.io/openeuler/openeuler:${OPENEULER_RELEASE}" \
+    --arg baseImage "openeuler/openeuler:${OPENEULER_RELEASE}" \
     --arg baseDigest "$OPENEULER_BASE_DIGEST" \
     --arg rabbitmqVersion "$RABBITMQ_VERSION" \
     --arg rabbitmqSha "$RABBITMQ_TARBALL_SHA256" \
